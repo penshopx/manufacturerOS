@@ -29,7 +29,7 @@ export default function ProduksiPage() {
       </div>
 
       <div className="flex gap-2 mb-4">
-        {["overview", "lines", "downtime", "workorders"].map((tab) => (
+        {["overview", "lines", "downtime", "workorders", "analytics"].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -43,6 +43,7 @@ export default function ProduksiPage() {
             {tab === "lines" && "Production Lines"}
             {tab === "downtime" && "Downtime Log"}
             {tab === "workorders" && "Work Orders"}
+            {tab === "analytics" && "Analytics"}
           </button>
         ))}
       </div>
@@ -51,6 +52,7 @@ export default function ProduksiPage() {
       {activeTab === "lines" && <LinesTab />}
       {activeTab === "downtime" && <DowntimeTab />}
       {activeTab === "workorders" && <WorkOrdersTab />}
+      {activeTab === "analytics" && <AnalyticsTab />}
     </div>
   );
 }
@@ -399,6 +401,143 @@ function WorkOrdersTab() {
             </div>
           </div>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function AnalyticsTab() {
+  const weeklyData = [
+    { day: "Mon", target: 1200, actual: 1150 },
+    { day: "Tue", target: 1200, actual: 1180 },
+    { day: "Wed", target: 1200, actual: 1100 },
+    { day: "Thu", target: 1200, actual: 1200 },
+    { day: "Fri", target: 1200, actual: 1160 },
+    { day: "Sat", target: 800, actual: 780 },
+    { day: "Sun", target: 0, actual: 0 },
+  ];
+
+  const maxVal = Math.max(...weeklyData.map(d => Math.max(d.target, d.actual)));
+
+  const oeeTrend = [
+    { week: "W1", oee: 82 },
+    { week: "W2", oee: 85 },
+    { week: "W3", oee: 84 },
+    { week: "W4", oee: 87 },
+  ];
+
+  const downtimeReasons = [
+    { reason: "Material Shortage", hours: 12.5, percentage: 35 },
+    { reason: "Break/Rest", hours: 8.0, percentage: 22 },
+    { reason: "Maintenance", hours: 7.5, percentage: 21 },
+    { reason: "Tool Change", hours: 4.5, percentage: 12 },
+    { reason: "Others", hours: 3.5, percentage: 10 },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 className="font-semibold text-slate-50 mb-4">Weekly Production Trend</h3>
+          <div className="space-y-3">
+            {weeklyData.map((data, idx) => (
+              <div key={idx}>
+                <div className="flex justify-between text-sm mb-1">
+                  <span className="text-slate-400">{data.day}</span>
+                  <span className="text-slate-300">{data.actual} / {data.target}</span>
+                </div>
+                <div className="h-6 bg-slate-700 rounded overflow-hidden flex">
+                  <div
+                    className="h-full bg-teal-500"
+                    style={{ width: `${(data.actual / maxVal) * 100}%` }}
+                  ></div>
+                  <div
+                    className="h-full bg-slate-500 border-l border-slate-600"
+                    style={{ width: `${(data.target / maxVal) * 100}%` }}
+                  ></div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="flex gap-4 mt-4 text-xs">
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 bg-teal-500 rounded"></div>
+              <span className="text-slate-400">Actual</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 bg-slate-500 rounded"></div>
+              <span className="text-slate-400">Target</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 className="font-semibold text-slate-50 mb-4">OEE Trend (4 Weeks)</h3>
+          <div className="flex items-end justify-between h-40 gap-2">
+            {oeeTrend.map((data, idx) => (
+              <div key={idx} className="flex-1 flex flex-col items-center">
+                <div className="w-full bg-teal-500/20 rounded-t-lg relative flex-1 flex items-end">
+                  <div
+                    className="w-full bg-gradient-to-t from-teal-600 to-teal-500 rounded-t-lg transition-all"
+                    style={{ height: `${data.oee}%` }}
+                  ></div>
+                </div>
+                <span className="text-xs text-slate-400 mt-2">{data.week}</span>
+                <span className="text-sm font-semibold text-teal-400">{data.oee}%</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 className="font-semibold text-slate-50 mb-4">Downtime Analysis (This Month)</h3>
+          <div className="space-y-3">
+            {downtimeReasons.map((item, idx) => (
+              <div key={idx}>
+                <div className="flex justify-between text-sm mb-1">
+                  <span className="text-slate-300">{item.reason}</span>
+                  <span className="text-slate-400">{item.hours}h ({item.percentage}%)</span>
+                </div>
+                <div className="h-4 bg-slate-700 rounded-full overflow-hidden">
+                  <div
+                    className={`h-full rounded-full ${
+                      idx === 0 ? "bg-red-500" : idx === 1 ? "bg-amber-500" : idx === 2 ? "bg-blue-500" : "bg-slate-500"
+                    }`}
+                    style={{ width: `${item.percentage}%` }}
+                  ></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 className="font-semibold text-slate-50 mb-4">Production KPI Summary</h3>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="p-4 bg-slate-700/30 rounded-lg">
+              <p className="text-sm text-slate-400 mb-1">Avg. Daily Output</p>
+              <p className="text-2xl font-bold text-slate-50">1,095</p>
+              <p className="text-xs text-emerald-400">+3.2% vs last week</p>
+            </div>
+            <div className="p-4 bg-slate-700/30 rounded-lg">
+              <p className="text-sm text-slate-400 mb-1">Avg. OEE</p>
+              <p className="text-2xl font-bold text-slate-50">87.5%</p>
+              <p className="text-xs text-emerald-400">+2.1% vs last week</p>
+            </div>
+            <div className="p-4 bg-slate-700/30 rounded-lg">
+              <p className="text-sm text-slate-400 mb-1">Avg. Downtime</p>
+              <p className="text-2xl font-bold text-slate-50">2.1h</p>
+              <p className="text-xs text-amber-400">-5% vs last week</p>
+            </div>
+            <div className="p-4 bg-slate-700/30 rounded-lg">
+              <p className="text-sm text-slate-400 mb-1">MTBF</p>
+              <p className="text-2xl font-bold text-slate-50">48h</p>
+              <p className="text-xs text-emerald-400">+8% vs last week</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

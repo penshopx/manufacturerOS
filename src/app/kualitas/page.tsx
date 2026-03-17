@@ -26,7 +26,7 @@ export default function KualitasPage() {
       </div>
 
       <div className="flex gap-2 mb-4">
-        {["overview", "defects", "ncr", "traceability"].map((tab) => (
+        {["overview", "defects", "ncr", "traceability", "spc"].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -40,6 +40,7 @@ export default function KualitasPage() {
             {tab === "defects" && "Defects"}
             {tab === "ncr" && "NCR Management"}
             {tab === "traceability" && "Traceability"}
+            {tab === "spc" && "SPC Charts"}
           </button>
         ))}
       </div>
@@ -48,6 +49,7 @@ export default function KualitasPage() {
       {activeTab === "defects" && <DefectsTab />}
       {activeTab === "ncr" && <NCRTab />}
       {activeTab === "traceability" && <TraceabilityTab />}
+      {activeTab === "spc" && <SPCTab />}
     </div>
   );
 }
@@ -497,6 +499,145 @@ function TraceabilityTab() {
             ))}
           </tbody>
         </table>
+      </div>
+    </div>
+  );
+}
+
+function SPCTab() {
+  const spcData = [
+    { time: "08:00", value: 10.2, ucl: 10.5, lcl: 9.5, cl: 10 },
+    { time: "09:00", value: 10.1, ucl: 10.5, lcl: 9.5, cl: 10 },
+    { time: "10:00", value: 10.3, ucl: 10.5, lcl: 9.5, cl: 10 },
+    { time: "11:00", value: 9.8, ucl: 10.5, lcl: 9.5, cl: 10 },
+    { time: "12:00", value: 10.0, ucl: 10.5, lcl: 9.5, cl: 10 },
+    { time: "13:00", value: 10.4, ucl: 10.5, lcl: 9.5, cl: 10 },
+    { time: "14:00", value: 10.2, ucl: 10.5, lcl: 9.5, cl: 10 },
+  ];
+
+  const processCapability = {
+    cp: 1.33,
+    cpk: 1.25,
+    pp: 1.28,
+    ppk: 1.15,
+  };
+
+  const measurements = [
+    { id: 1, value: 10.2 }, { id: 2, value: 10.1 }, { id: 3, value: 10.3 },
+    { id: 4, value: 9.8 }, { id: 5, value: 10.0 }, { id: 6, value: 10.4 },
+    { id: 7, value: 10.2 }, { id: 8, value: 9.9 }, { id: 9, value: 10.1 },
+    { id: 10, value: 10.3 }, { id: 11, value: 9.7 }, { id: 12, value: 10.0 },
+    { id: 13, value: 10.2 }, { id: 14, value: 10.1 }, { id: 15, value: 9.9 },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-semibold text-slate-50">X-Bar Control Chart (Dimension mm)</h3>
+            <span className="px-2 py-1 bg-emerald-500/20 text-emerald-400 rounded text-xs">In Control</span>
+          </div>
+          <div className="relative h-64">
+            <div className="absolute inset-0 flex items-center justify-center">
+              <svg className="w-full h-full" viewBox="0 0 700 250">
+                <line x1="50" y1="20" x2="650" y2="20" stroke="#374151" strokeWidth="1" strokeDasharray="5,5" />
+                <line x1="50" y1="125" x2="650" y2="125" stroke="#0D9488" strokeWidth="2" />
+                <line x1="50" y1="230" x2="650" y2="230" stroke="#374151" strokeWidth="1" strokeDasharray="5,5" />
+                <text x="20" y="25" fill="#EF4444" fontSize="10">UCL (10.5)</text>
+                <text x="20" y="130" fill="#0D9488" fontSize="10">CL (10.0)</text>
+                <text x="20" y="235" fill="#EF4444" fontSize="10">LCL (9.5)</text>
+                {spcData.map((d, i) => {
+                  const x = 80 + i * 90;
+                  const y = 250 - (d.value / 11) * 230;
+                  const isOutOfControl = d.value > 10.5 || d.value < 9.5;
+                  return (
+                    <circle key={i} cx={x} cy={y} r="5" fill={isOutOfControl ? "#EF4444" : "#0D9488"} />
+                  );
+                })}
+                {spcData.map((d, i) => {
+                  const x = 80 + i * 90;
+                  const nextX = 80 + (i + 1) * 90;
+                  const y = 250 - (d.value / 11) * 230;
+                  const nextY = i < spcData.length - 1 ? 250 - (spcData[i + 1].value / 11) * 230 : y;
+                  return (
+                    <line key={i} x1={x} y1={y} x2={nextX} y2={nextY} stroke="#0D9488" strokeWidth="1" />
+                  );
+                })}
+              </svg>
+            </div>
+          </div>
+          <div className="flex justify-between text-xs text-slate-400 mt-2">
+            <span>08:00</span>
+            <span>10:00</span>
+            <span>12:00</span>
+            <span>14:00</span>
+          </div>
+        </div>
+
+        <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 className="font-semibold text-slate-50 mb-4">Process Capability</h3>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="p-4 bg-slate-700/30 rounded-lg">
+              <p className="text-sm text-slate-400 mb-1">Cp (Process Capability)</p>
+              <p className="text-2xl font-bold text-teal-400">{processCapability.cp}</p>
+              <p className="text-xs text-emerald-400 mt-1">Target: ≥ 1.33</p>
+            </div>
+            <div className="p-4 bg-slate-700/30 rounded-lg">
+              <p className="text-sm text-slate-400 mb-1">Cpk (Process Performance)</p>
+              <p className="text-2xl font-bold text-teal-400">{processCapability.cpk}</p>
+              <p className="text-xs text-emerald-400 mt-1">Target: ≥ 1.33</p>
+            </div>
+            <div className="p-4 bg-slate-700/30 rounded-lg">
+              <p className="text-sm text-slate-400 mb-1">Pp (Potential Capability)</p>
+              <p className="text-2xl font-bold text-slate-50">{processCapability.pp}</p>
+              <p className="text-xs text-slate-400 mt-1">Target: ≥ 1.33</p>
+            </div>
+            <div className="p-4 bg-slate-700/30 rounded-lg">
+              <p className="text-sm text-slate-400 mb-1">Ppk (Performance Index)</p>
+              <p className="text-2xl font-bold text-slate-50">{processCapability.ppk}</p>
+              <p className="text-xs text-slate-400 mt-1">Target: ≥ 1.33</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+        <h3 className="font-semibold text-slate-50 mb-4">Measurement Data (Last 15 samples)</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left text-slate-400 border-b border-slate-700">
+                <th className="pb-2 font-medium">Sample #</th>
+                <th className="pb-2 font-medium">Value (mm)</th>
+                <th className="pb-2 font-medium">X</th>
+                <th className="pb-2 font-medium">R</th>
+                <th className="pb-2 font-medium">Status</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-300">
+              {measurements.map((m, i) => (
+                <tr key={m.id} className="border-b border-slate-700/50">
+                  <td className="py-2">{m.id}</td>
+                  <td className="py-2 font-mono">{m.value.toFixed(2)}</td>
+                  <td className="py-2">
+                    <span className={`w-3 h-3 inline-block rounded-full ${m.value >= 9.5 && m.value <= 10.5 ? "bg-emerald-500" : "bg-red-500"}`}></span>
+                  </td>
+                  <td className="py-2">
+                    {i % 2 === 1 ? (Math.abs(measurements[i].value - measurements[i-1].value)).toFixed(2) : "-"}
+                  </td>
+                  <td className="py-2">
+                    <span className={`px-2 py-0.5 rounded text-xs ${
+                      m.value >= 9.5 && m.value <= 10.5 ? "bg-emerald-500/20 text-emerald-400" : "bg-red-500/20 text-red-400"
+                    }`}>
+                      {m.value >= 9.5 && m.value <= 10.5 ? "OK" : "OOC"}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

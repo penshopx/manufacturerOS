@@ -28,6 +28,8 @@ export default function Home() {
 
       <DailySummary />
 
+      <KPITrends />
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <ProductionLines />
         <RecentDefects />
@@ -496,6 +498,70 @@ function RecentDefects() {
             ))}
           </tbody>
         </table>
+      </div>
+    </div>
+  );
+}
+
+function KPITrends() {
+  const kpiData = [
+    { name: "OEE", current: 87.5, target: 85, trend: "+2.3%", positive: true, history: [82, 84, 85, 83, 87, 86, 87.5] },
+    { name: "Defect Rate", current: 0.08, target: 0.1, trend: "-0.02%", positive: true, history: [0.12, 0.11, 0.10, 0.09, 0.09, 0.08, 0.08] },
+    { name: "SQAM Grade", current: "A", target: "A", trend: "Stable", positive: true, history: ["A", "A", "A", "B", "A", "A", "A"] },
+    { name: "Safety Score", current: 87, target: 90, trend: "+3", positive: true, history: [82, 83, 84, 85, 85, 86, 87] },
+    { name: "On-Time Delivery", current: 96, target: 95, trend: "+1%", positive: true, history: [92, 93, 94, 95, 95, 96, 96] },
+    { name: "Downtime", current: 2.1, target: 3.0, trend: "-15%", positive: true, history: [3.5, 3.2, 2.9, 2.8, 2.5, 2.3, 2.1] },
+  ];
+
+  return (
+    <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h3 className="font-semibold text-slate-50">KPI Trends (7 Days)</h3>
+          <p className="text-sm text-slate-400">Performance metrics overview</p>
+        </div>
+        <select className="bg-slate-700 border border-slate-600 rounded-lg px-3 py-1.5 text-sm text-slate-200">
+          <option>Last 7 Days</option>
+          <option>Last 30 Days</option>
+          <option>This Month</option>
+        </select>
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        {kpiData.map((kpi, idx) => (
+          <div key={idx} className="p-4 bg-slate-700/30 rounded-lg">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm text-slate-400">{kpi.name}</span>
+              <span className={`text-xs ${kpi.positive ? "text-emerald-400" : "text-red-400"}`}>
+                {kpi.trend}
+              </span>
+            </div>
+            <div className="text-2xl font-bold text-slate-50 mb-2">
+              {typeof kpi.current === "number" && kpi.current < 1 ? kpi.current.toFixed(2) : kpi.current}
+              {kpi.name === "Defect Rate" && "%"}
+              {kpi.name === "OEE" && "%"}
+              {kpi.name === "Safety Score" && ""}
+              {kpi.name === "On-Time Delivery" && "%"}
+              {kpi.name === "Downtime" && "h"}
+            </div>
+            <div className="flex items-center gap-1">
+              {kpi.history.slice(-7).map((val, i) => {
+                const numVal = typeof val === "number" ? val : (val === "A" ? 100 : val === "B" ? 75 : 50);
+                const maxVal = Math.max(...kpi.history.map(v => typeof v === "number" ? v : (v === "A" ? 100 : v === "B" ? 75 : 50)));
+                const height = (numVal / maxVal) * 100;
+                return (
+                  <div
+                    key={i}
+                    className="flex-1 bg-teal-500/60 rounded-sm"
+                    style={{ height: `${height}%`, minHeight: "4px" }}
+                  ></div>
+                );
+              })}
+            </div>
+            <div className="flex justify-between mt-1 text-[10px] text-slate-500">
+              <span>Target: {kpi.target}</span>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
