@@ -67,39 +67,67 @@
   - Produksi (Production)
   - Kualitas (Quality)
   - K3 (Safety)
+  - Audit & Compliance
+  - Master Data
   - Laporan (Reports)
   - Pengaturan (Settings)
 - Active state: teal left border, teal text
 
-**2. AI Orchestrator Panel**
+**2. AI Command Center**
+- Natural language query input
+- Quick action buttons (Buat NCR, Buat WO)
+- Real-time AI responses
+- Category filters (Produksi, Quality, K3, Audit)
+
+**3. AI Orchestrator Panel**
 - Central hub visualization showing connected agents
 - Agent cards: Production Agent, Quality Agent, K3 Agent, Audit Agent
-- Connection lines showing data flow
-- Real-time status indicators (active/idle/warning)
+- Agent task counts and status
+- Human-in-the-loop integration indicator
+- Recent agent actions log
 
-**3. Production Dashboard Cards**
+**4. Production Dashboard Cards**
 - Daily Production Target vs Actual (with progress ring)
 - Current Shift Status
 - Production Line Status (4 lines)
 - AI Insights Alert Box
+- Downtime Log
+- Work Order Management
 
-**4. Quality Control Cards**
+**5. Quality Control Cards**
 - Defect Rate Gauge (Toyota SQAM aligned: < 0.1% target)
 - Recent Defects Table
 - Quality Trend Chart (7 days)
-- Root Cause Analysis Prompt
+- NCR Management with AI auto-generation
+- Batch Traceability
 
-**5. K3 (Safety) Dashboard**
+**6. K3 (Safety) Dashboard**
 - Safety Score (0-100)
 - Incident Log (last 30 days)
 - PPE Compliance Check
 - Emergency Drill Schedule
 - Hazard Reports
 
-**6. Daily Summary Panel**
+**7. Compliance & Audit**
+- IATF 16949 Checklist
+- ISO 9001 Checklist
+- ISO 45001 Checklist
+- Evidence Tracker
+- AI-triggered action items
+
+**8. Master Data**
+- Customers Directory
+- Parts/Products Directory
+- Production Lines
+- Users Management
+- Suppliers
+- Machines Registry
+
+**9. Daily Summary Panel**
 - AI-generated morning briefing
 - Key metrics summary
 - Action items for today
+- Auto-scheduled tasks
 
 ---
 
@@ -107,31 +135,43 @@
 
 ### Core Features
 
-**1. AI Orchestrator Dashboard**
-- Visual display of 4 specialist agents:
+**1. AI Command Center**
+- Natural language query interface
+- Quick action buttons (Buat NCR, Buat WO)
+- Category-based filtering
+- Real-time AI responses with action recommendations
+
+**2. AI Orchestrator Dashboard**
+- Visual display of 5 specialist agents:
   - **Production Agent**: Monitors production lines, predicts delays
   - **Quality Agent**: Tracks defects, analyzes root causes (SQAM aligned)
   - **K3 Agent**: Safety monitoring, PPE compliance, incident tracking
   - **Audit Agent**: Prepares documentation, ensures compliance
+  - **Maintenance Agent**: Work orders, preventive maintenance
 - Real-time agent status updates
 - Task queue visualization
+- Human-in-the-loop for critical decisions
 
-**2. Production Monitoring**
+**3. Production Monitoring**
 - Production target vs actual tracking
-- OEE (Overall Equipment Effectiveness) display
-- Shift management
+- OEE (Overall Equipment Effectiveness) display with A/P/Q breakdown
+- Shift management (A/B/C)
 - Line status (Running/Idle/Maintenance/Down)
+- Downtime logging (Planned/Unplanned)
+- Work Order management
 - AI-generated production insights
 
-**3. Quality Control (Toyota SQAM)**
+**4. Quality Control (Toyota SQAM)**
 - Defect tracking with categories:
   - Dimensional, Surface, Material, Assembly
 - PPM (Parts Per Million) calculation
 - SQAM grading display (A/B/C/D)
 - Pareto chart for defect categories
+- NCR (Non-Conformance Report) management with AI auto-generation
+- Batch traceability
 - Corrective action tracking
 
-**4. K3 Features (MVP)**
+**5. K3 Features (MVP)**
 - Safety score calculation
 - Incident reporting form
 - PPE compliance checklist
@@ -139,11 +179,29 @@
 - Safety meeting scheduler
 - Emergency contact directory
 
-**5. AI-Powered Features**
+**6. Compliance & Audit**
+- IATF 16949 checklist with clause breakdown
+- ISO 9001:2015 checklist
+- ISO 45001 (K3) checklist
+- Evidence tracker
+- AI-triggered action items
+- Audit schedule management
+
+**7. Master Data Management**
+- Customers directory (Tier classification)
+- Parts/Products catalog
+- Production lines configuration
+- User management
+- Suppliers registry
+- Machines registry
+
+**8. AI-Powered Features**
 - Daily automatic summary generation
 - Production barrier detection with recommendations
 - Smart audit preparation (document checklist)
 - Anomaly detection alerts
+- Auto-generated NCR drafts
+- Auto-scheduled work orders
 
 ### User Interactions
 
@@ -164,12 +222,18 @@
 ## 4. Acceptance Criteria
 
 1. ✅ Application loads without errors
-2. ✅ Navigation between all 5 main sections works
-3. ✅ AI Orchestrator displays 4 agent cards with status
-4. ✅ Production dashboard shows target vs actual metrics
-5. ✅ Quality section displays defect rate aligned to SQAM
-6. ✅ K3 section shows safety score and incident log
-7. ✅ Daily summary panel displays AI-generated content
-8. ✅ Responsive layout works on mobile/tablet/desktop
-9. ✅ All colors match specification exactly
-10. ✅ IBM Plex fonts load correctly
+2. ✅ Navigation between all 8 main sections works
+3. ✅ AI Command Center responds to natural language queries
+4. ✅ AI Orchestrator displays 5 agent cards with status
+5. ✅ Production dashboard shows OEE, downtime, work orders
+6. ✅ Quality section displays defect rate aligned to SQAM
+7. ✅ NCR management with AI auto-generation
+8. ✅ Batch traceability functionality
+9. ✅ Compliance & Audit with IATF/ISO checklists
+10. ✅ Master Data management for all entities
+11. ✅ K3 section shows safety score and incident log
+12. ✅ Daily summary panel displays AI-generated content
+13. ✅ Human-in-the-loop integration for critical decisions
+14. ✅ Responsive layout works on mobile/tablet/desktop
+15. ✅ All colors match specification exactly
+16. ✅ IBM Plex fonts load correctly

@@ -1,4 +1,10 @@
+"use client";
+
+import { useState } from "react";
+
 export default function KualitasPage() {
+  const [activeTab, setActiveTab] = useState("overview");
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -7,12 +13,48 @@ export default function KualitasPage() {
           <p className="text-slate-400">Kontrol kualitas sesuai standar Toyota SQAM</p>
         </div>
         <div className="flex items-center gap-2">
+          <button className="px-4 py-2 bg-amber-600 hover:bg-amber-500 rounded-lg text-sm font-medium text-white transition-colors flex items-center gap-2">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            Create NCR
+          </button>
           <button className="px-4 py-2 bg-teal-600 hover:bg-teal-500 rounded-lg text-sm font-medium text-white transition-colors">
             Inspection Baru
           </button>
         </div>
       </div>
 
+      <div className="flex gap-2 mb-4">
+        {["overview", "defects", "ncr", "traceability"].map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab)}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+              activeTab === tab
+                ? "bg-teal-600 text-white"
+                : "bg-slate-700 text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            {tab === "overview" && "Overview"}
+            {tab === "defects" && "Defects"}
+            {tab === "ncr" && "NCR Management"}
+            {tab === "traceability" && "Traceability"}
+          </button>
+        ))}
+      </div>
+
+      {activeTab === "overview" && <OverviewTab />}
+      {activeTab === "defects" && <DefectsTab />}
+      {activeTab === "ncr" && <NCRTab />}
+      {activeTab === "traceability" && <TraceabilityTab />}
+    </div>
+  );
+}
+
+function OverviewTab() {
+  return (
+    <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <SQAMGradeCard />
         <DefectRateCard />
@@ -22,11 +64,11 @@ export default function KualitasPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <ParetoChart />
-        <DefectList />
+        <QuickDefects />
       </div>
 
       <SQAMCompliance />
-    </div>
+    </>
   );
 }
 
@@ -132,57 +174,48 @@ function ParetoChart() {
   );
 }
 
-function DefectList() {
+function QuickDefects() {
   const defects = [
-    { id: "DEF-2026-001", line: "Line 1", category: "Surface Scratch", cause: "Fixture wear", status: "Open", date: "17 Mar" },
-    { id: "DEF-2026-002", line: "Line 1", category: "Surface Scratch", cause: "Tooling damage", status: "Open", date: "17 Mar" },
-    { id: "DEF-2026-003", line: "Line 3", category: "Dimensional", cause: "Machine calibration", status: "In Progress", date: "16 Mar" },
-    { id: "DEF-2026-004", line: "Line 2", category: "Assembly", cause: "Operator error", status: "Closed", date: "15 Mar" },
-    { id: "DEF-2026-005", line: "Line 1", category: "Material", cause: "Raw material defect", status: "Closed", date: "14 Mar" },
+    { id: "DEF-001", line: "Line 1", type: "Surface Scratch", severity: "Minor", status: "Open", ncr: false },
+    { id: "DEF-002", line: "Line 1", type: "Surface Scratch", severity: "Minor", status: "Open", ncr: true },
+    { id: "DEF-003", line: "Line 3", type: "Dimensional", severity: "Major", status: "In Progress", ncr: true },
   ];
 
   return (
     <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-semibold text-slate-50">Daftar Defect</h3>
-        <select className="bg-slate-700 border border-slate-600 rounded-lg px-3 py-1.5 text-sm text-slate-200">
-          <option>Semua Status</option>
-          <option>Open</option>
-          <option>In Progress</option>
-          <option>Closed</option>
-        </select>
+        <h3 className="font-semibold text-slate-50">Recent Defects</h3>
+        <button className="text-sm text-teal-400 hover:text-teal-300">Lihat Semua →</button>
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-left text-slate-400 border-b border-slate-700">
-              <th className="pb-2 font-medium">ID</th>
-              <th className="pb-2 font-medium">Line</th>
-              <th className="pb-2 font-medium">Kategori</th>
-              <th className="pb-2 font-medium">Penyebab</th>
-              <th className="pb-2 font-medium">Status</th>
-            </tr>
-          </thead>
-          <tbody className="text-slate-300">
-            {defects.map((defect) => (
-              <tr key={defect.id} className="border-b border-slate-700/50">
-                <td className="py-3 font-mono text-xs">{defect.id}</td>
-                <td className="py-3">{defect.line}</td>
-                <td className="py-3">{defect.category}</td>
-                <td className="py-3 text-slate-400">{defect.cause}</td>
-                <td className="py-3">
-                  <span className={`px-2 py-0.5 rounded text-xs ${
-                    defect.status === "Open" ? "bg-amber-500/20 text-amber-400" :
-                    defect.status === "In Progress" ? "bg-blue-500/20 text-blue-400" :
-                    "bg-emerald-500/20 text-emerald-400"
-                  }`}>
-                    {defect.status}
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="space-y-3">
+        {defects.map((defect) => (
+          <div key={defect.id} className="p-3 bg-slate-700/30 rounded-lg">
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-xs text-slate-400">{defect.id}</span>
+                <span className={`px-2 py-0.5 rounded text-xs ${
+                  defect.severity === "Major" ? "bg-red-500/20 text-red-400" : "bg-amber-500/20 text-amber-400"
+                }`}>
+                  {defect.severity}
+                </span>
+              </div>
+              <span className={`px-2 py-0.5 rounded text-xs ${
+                defect.status === "Open" ? "bg-amber-500/20 text-amber-400" : "bg-blue-500/20 text-blue-400"
+              }`}>
+                {defect.status}
+              </span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-slate-300">{defect.type}</span>
+              <span className="text-slate-400">{defect.line}</span>
+            </div>
+            {defect.ncr && (
+              <div className="mt-2 pt-2 border-t border-slate-600">
+                <span className="text-xs text-amber-400">NCR-003 auto-generated • Pending approval</span>
+              </div>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -231,6 +264,239 @@ function SQAMCompliance() {
             </div>
           </div>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function DefectsTab() {
+  const defects = [
+    { id: "DEF-2026-001", line: "Line 1", category: "Surface Scratch", cause: "Fixture wear", severity: "Minor", status: "Open", date: "17 Mar", qty: 1 },
+    { id: "DEF-2026-002", line: "Line 1", category: "Surface Scratch", cause: "Tooling damage", severity: "Minor", status: "Open", date: "17 Mar", qty: 1 },
+    { id: "DEF-2026-003", line: "Line 3", category: "Dimensional", cause: "Machine calibration", severity: "Major", status: "In Progress", date: "16 Mar", qty: 3 },
+    { id: "DEF-2026-004", line: "Line 2", category: "Assembly", cause: "Operator error", severity: "Minor", status: "Closed", date: "15 Mar", qty: 2 },
+    { id: "DEF-2026-005", line: "Line 1", category: "Material", cause: "Raw material defect", severity: "Major", status: "Closed", date: "14 Mar", qty: 5 },
+  ];
+
+  return (
+    <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="font-semibold text-slate-50">Daftar Defect</h3>
+        <div className="flex gap-2">
+          <select className="bg-slate-700 border border-slate-600 rounded-lg px-3 py-1.5 text-sm text-slate-200">
+            <option>Semua Status</option>
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Closed</option>
+          </select>
+          <button className="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 rounded-lg text-sm text-white">
+            Auto-Create NCR
+          </button>
+        </div>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-slate-400 border-b border-slate-700">
+              <th className="pb-2 font-medium">ID</th>
+              <th className="pb-2 font-medium">Line</th>
+              <th className="pb-2 font-medium">Category</th>
+              <th className="pb-2 font-medium">Cause</th>
+              <th className="pb-2 font-medium">Qty</th>
+              <th className="pb-2 font-medium">Severity</th>
+              <th className="pb-2 font-medium">Status</th>
+              <th className="pb-2 font-medium">Action</th>
+            </tr>
+          </thead>
+          <tbody className="text-slate-300">
+            {defects.map((defect) => (
+              <tr key={defect.id} className="border-b border-slate-700/50">
+                <td className="py-3 font-mono text-xs">{defect.id}</td>
+                <td className="py-3">{defect.line}</td>
+                <td className="py-3">{defect.category}</td>
+                <td className="py-3 text-slate-400">{defect.cause}</td>
+                <td className="py-3">{defect.qty}</td>
+                <td className="py-3">
+                  <span className={`px-2 py-0.5 rounded text-xs ${
+                    defect.severity === "Major" ? "bg-red-500/20 text-red-400" : "bg-amber-500/20 text-amber-400"
+                  }`}>
+                    {defect.severity}
+                  </span>
+                </td>
+                <td className="py-3">
+                  <span className={`px-2 py-0.5 rounded text-xs ${
+                    defect.status === "Open" ? "bg-amber-500/20 text-amber-400" :
+                    defect.status === "In Progress" ? "bg-blue-500/20 text-blue-400" :
+                    "bg-emerald-500/20 text-emerald-400"
+                  }`}>
+                    {defect.status}
+                  </span>
+                </td>
+                <td className="py-3">
+                  <button className="text-teal-400 hover:text-teal-300 text-xs">Create NCR</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function NCRTab() {
+  const ncrs = [
+    { id: "NCR-2026-003", defect: "DEF-002", line: "Line 1", category: "Surface Scratch", severity: "Minor", status: "Pending Approval", created: "17 Mar 2026", due: "20 Mar 2026", assignee: "QC Supervisor" },
+    { id: "NCR-2026-002", defect: "DEF-003", line: "Line 3", category: "Dimensional", severity: "Major", status: "In Progress", created: "16 Mar 2026", due: "19 Mar 2026", assignee: "Maintenance" },
+    { id: "NCR-2026-001", defect: "DEF-005", line: "Line 1", category: "Material", severity: "Major", status: "Closed", created: "14 Mar 2026", due: "17 Mar 2026", assignee: "Purchasing" },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="bg-gradient-to-r from-amber-900/30 to-orange-900/30 rounded-xl p-6 border border-amber-500/30">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center">
+            <svg className="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <div>
+            <h3 className="font-semibold text-slate-50">AI NCR Auto-Generation</h3>
+            <p className="text-sm text-slate-400">Quality Agent mendeteksi defect dan membuat draft NCR otomatis</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="bg-slate-800/50 rounded-lg p-4">
+            <p className="text-sm text-amber-400 mb-1">Pending Approval</p>
+            <p className="text-2xl font-bold text-slate-50">1</p>
+          </div>
+          <div className="bg-slate-800/50 rounded-lg p-4">
+            <p className="text-sm text-blue-400 mb-1">In Progress</p>
+            <p className="text-2xl font-bold text-slate-50">1</p>
+          </div>
+          <div className="bg-slate-800/50 rounded-lg p-4">
+            <p className="text-sm text-emerald-400 mb-1">Closed This Month</p>
+            <p className="text-2xl font-bold text-slate-50">5</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="font-semibold text-slate-50">NCR List</h3>
+          <button className="px-4 py-2 bg-amber-600 hover:bg-amber-500 rounded-lg text-sm font-medium text-white transition-colors">
+            Create NCR
+          </button>
+        </div>
+        <div className="space-y-4">
+          {ncrs.map((ncr) => (
+            <div key={ncr.id} className="p-4 bg-slate-700/30 rounded-lg">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-lg font-bold text-amber-400">{ncr.id}</span>
+                  <span className="px-2 py-0.5 rounded text-xs bg-slate-600 text-slate-300">Ref: {ncr.defect}</span>
+                </div>
+                <span className={`px-2 py-1 rounded text-xs ${
+                  ncr.status === "Pending Approval" ? "bg-amber-500/20 text-amber-400" :
+                  ncr.status === "In Progress" ? "bg-blue-500/20 text-blue-400" : "bg-emerald-500/20 text-emerald-400"
+                }`}>
+                  {ncr.status}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm mb-3">
+                <div>
+                  <p className="text-slate-400">Line</p>
+                  <p className="text-slate-50">{ncr.line}</p>
+                </div>
+                <div>
+                  <p className="text-slate-400">Category</p>
+                  <p className="text-slate-50">{ncr.category}</p>
+                </div>
+                <div>
+                  <p className="text-slate-400">Assignee</p>
+                  <p className="text-slate-50">{ncr.assignee}</p>
+                </div>
+                <div>
+                  <p className="text-slate-400">Due Date</p>
+                  <p className="text-amber-400">{ncr.due}</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <button className="px-3 py-1.5 bg-teal-600 hover:bg-teal-500 rounded text-xs text-white">
+                  View Details
+                </button>
+                {ncr.status === "Pending Approval" && (
+                  <button className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 rounded text-xs text-white">
+                    Approve
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TraceabilityTab() {
+  const batches = [
+    { id: "BATCH-2026-0317-A", part: "NSG-001", customer: "TAM", qty: 500, status: "Shipped", date: "17 Mar 2026", line: "Line 1" },
+    { id: "BATCH-2026-0317-B", part: "BRG-002", customer: "ADM", qty: 300, status: "In Production", date: "17 Mar 2026", line: "Line 2" },
+    { id: "BATCH-2026-0316-A", part: "FRM-003", customer: "HMID", qty: 200, status: "Shipped", date: "16 Mar 2026", line: "Line 3" },
+    { id: "BATCH-2026-0315-B", part: "PNL-004", customer: "TAM", qty: 150, status: "Completed", date: "15 Mar 2026", line: "Line 4" },
+  ];
+
+  return (
+    <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="font-semibold text-slate-50">Batch Traceability</h3>
+        <div className="flex gap-2">
+          <input
+            type="text"
+            placeholder="Search batch..."
+            className="bg-slate-700 border border-slate-600 rounded-lg px-3 py-1.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-500"
+          />
+        </div>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-slate-400 border-b border-slate-700">
+              <th className="pb-2 font-medium">Batch ID</th>
+              <th className="pb-2 font-medium">Part Code</th>
+              <th className="pb-2 font-medium">Customer</th>
+              <th className="pb-2 font-medium">Line</th>
+              <th className="pb-2 font-medium">Qty</th>
+              <th className="pb-2 font-medium">Date</th>
+              <th className="pb-2 font-medium">Status</th>
+              <th className="pb-2 font-medium">Traceability</th>
+            </tr>
+          </thead>
+          <tbody className="text-slate-300">
+            {batches.map((batch) => (
+              <tr key={batch.id} className="border-b border-slate-700/50">
+                <td className="py-3 font-mono text-xs text-teal-400">{batch.id}</td>
+                <td className="py-3">{batch.part}</td>
+                <td className="py-3">{batch.customer}</td>
+                <td className="py-3">{batch.line}</td>
+                <td className="py-3">{batch.qty}</td>
+                <td className="py-3">{batch.date}</td>
+                <td className="py-3">
+                  <span className={`px-2 py-0.5 rounded text-xs ${
+                    batch.status === "Shipped" ? "bg-emerald-500/20 text-emerald-400" :
+                    batch.status === "In Production" ? "bg-blue-500/20 text-blue-400" : "bg-slate-600 text-slate-300"
+                  }`}>
+                    {batch.status}
+                  </span>
+                </td>
+                <td className="py-3">
+                  <button className="text-teal-400 hover:text-teal-300 text-xs">View</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

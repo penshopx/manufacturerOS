@@ -1,4 +1,10 @@
+"use client";
+
+import { useState } from "react";
+
 export default function ProduksiPage() {
+  const [activeTab, setActiveTab] = useState("overview");
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -6,14 +12,52 @@ export default function ProduksiPage() {
           <h1 className="text-2xl font-bold text-slate-50">Produksi</h1>
           <p className="text-slate-400">Monitoring dan kontrol produksi</p>
         </div>
-        <button className="px-4 py-2 bg-teal-600 hover:bg-teal-500 rounded-lg text-sm font-medium text-white transition-colors flex items-center gap-2">
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-          </svg>
-          Tambah Produksi
-        </button>
+        <div className="flex items-center gap-2">
+          <button className="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-lg text-sm font-medium text-white transition-colors flex items-center gap-2">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            Create Work Order
+          </button>
+          <button className="px-4 py-2 bg-teal-600 hover:bg-teal-500 rounded-lg text-sm font-medium text-white transition-colors flex items-center gap-2">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            Log Downtime
+          </button>
+        </div>
       </div>
 
+      <div className="flex gap-2 mb-4">
+        {["overview", "lines", "downtime", "workorders"].map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab)}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+              activeTab === tab
+                ? "bg-teal-600 text-white"
+                : "bg-slate-700 text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            {tab === "overview" && "Overview"}
+            {tab === "lines" && "Production Lines"}
+            {tab === "downtime" && "Downtime Log"}
+            {tab === "workorders" && "Work Orders"}
+          </button>
+        ))}
+      </div>
+
+      {activeTab === "overview" && <OverviewTab />}
+      {activeTab === "lines" && <LinesTab />}
+      {activeTab === "downtime" && <DowntimeTab />}
+      {activeTab === "workorders" && <WorkOrdersTab />}
+    </div>
+  );
+}
+
+function OverviewTab() {
+  return (
+    <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard title="Target Harian" value="1,200" unit="unit" change="+5%" positive />
         <MetricCard title="Produksi Actual" value="936" unit="unit" change="78%" positive={false} />
@@ -27,7 +71,7 @@ export default function ProduksiPage() {
       </div>
 
       <AIProductionInsights />
-    </div>
+    </>
   );
 }
 
@@ -181,7 +225,7 @@ function AIProductionInsights() {
           </div>
           <p className="text-sm text-slate-300">
             Line 2 diprediksi mengalami delay 15 menit karena material shortage. 
-            Rekomendasi: Prioritaskan delivery dari supplier pada jam 11:00.
+            Rekomendasi: Prioritaskan delivery dari supplier pada jam 11:00. Auto-generated Work Order #WO-2026-015.
           </p>
         </div>
         <div className="bg-slate-800/50 rounded-lg p-4">
@@ -194,6 +238,167 @@ function AIProductionInsights() {
             Pertahankan setting serupa untuk shift berikutnya.
           </p>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function LinesTab() {
+  const lines = [
+    { id: "LINE-001", name: "Line 1 - Stamping", type: "Stamping", capacity: 400, availability: 95, performance: 97, quality: 100, oee: 92, status: "running" },
+    { id: "LINE-002", name: "Line 2 - Assembly", type: "Assembly", capacity: 350, availability: 92, performance: 97, quality: 100, oee: 89, status: "running" },
+    { id: "LINE-003", name: "Line 3 - Welding", type: "Welding", capacity: 300, availability: 94, performance: 94, quality: 100, oee: 88, status: "running" },
+    { id: "LINE-004", name: "Line 4 - Finishing", type: "Finishing", capacity: 150, availability: 85, performance: 95, quality: 98, oee: 79, status: "maintenance" },
+  ];
+
+  return (
+    <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+      <h3 className="font-semibold text-slate-50 mb-4">OEE Analysis per Line</h3>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-slate-400 border-b border-slate-700">
+              <th className="pb-2 font-medium">Line</th>
+              <th className="pb-2 font-medium">Type</th>
+              <th className="pb-2 font-medium">Status</th>
+              <th className="pb-2 font-medium">Availability</th>
+              <th className="pb-2 font-medium">Performance</th>
+              <th className="pb-2 font-medium">Quality</th>
+              <th className="pb-2 font-medium">OEE</th>
+            </tr>
+          </thead>
+          <tbody className="text-slate-300">
+            {lines.map((line) => (
+              <tr key={line.id} className="border-b border-slate-700/50">
+                <td className="py-3 font-medium text-slate-50">{line.name}</td>
+                <td className="py-3">{line.type}</td>
+                <td className="py-3">
+                  <span className={`px-2 py-0.5 rounded text-xs ${
+                    line.status === "running" ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400"
+                  }`}>
+                    {line.status}
+                  </span>
+                </td>
+                <td className="py-3">{line.availability}%</td>
+                <td className="py-3">{line.performance}%</td>
+                <td className="py-3">{line.quality}%</td>
+                <td className="py-3 font-semibold text-teal-400">{line.oee}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function DowntimeTab() {
+  const downtimes = [
+    { id: "DT-001", line: "Line 2", reason: "Material Shortage", duration: "25 min", type: "Unplanned", status: "Resolved", timestamp: "09:15" },
+    { id: "DT-002", line: "Line 1", reason: "Tool Change", duration: "15 min", type: "Planned", status: "Resolved", timestamp: "08:30" },
+    { id: "DT-003", line: "Line 4", reason: "Preventive Maintenance", duration: "120 min", type: "Planned", status: "In Progress", timestamp: "07:00" },
+    { id: "DT-004", line: "Line 3", reason: "Minor Stop", duration: "5 min", type: "Unplanned", status: "Resolved", timestamp: "10:00" },
+  ];
+
+  return (
+    <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="font-semibold text-slate-50">Downtime Log</h3>
+        <div className="flex gap-2">
+          <select className="bg-slate-700 border border-slate-600 rounded-lg px-3 py-1.5 text-sm text-slate-200">
+            <option>Semua Tipe</option>
+            <option>Planned</option>
+            <option>Unplanned</option>
+          </select>
+        </div>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-slate-400 border-b border-slate-700">
+              <th className="pb-2 font-medium">ID</th>
+              <th className="pb-2 font-medium">Line</th>
+              <th className="pb-2 font-medium">Reason</th>
+              <th className="pb-2 font-medium">Duration</th>
+              <th className="pb-2 font-medium">Type</th>
+              <th className="pb-2 font-medium">Time</th>
+              <th className="pb-2 font-medium">Status</th>
+            </tr>
+          </thead>
+          <tbody className="text-slate-300">
+            {downtimes.map((dt) => (
+              <tr key={dt.id} className="border-b border-slate-700/50">
+                <td className="py-3 font-mono text-xs">{dt.id}</td>
+                <td className="py-3">{dt.line}</td>
+                <td className="py-3">{dt.reason}</td>
+                <td className="py-3">{dt.duration}</td>
+                <td className="py-3">
+                  <span className={`px-2 py-0.5 rounded text-xs ${
+                    dt.type === "Planned" ? "bg-blue-500/20 text-blue-400" : "bg-amber-500/20 text-amber-400"
+                  }`}>
+                    {dt.type}
+                  </span>
+                </td>
+                <td className="py-3">{dt.timestamp}</td>
+                <td className="py-3">
+                  <span className={`px-2 py-0.5 rounded text-xs ${
+                    dt.status === "Resolved" ? "bg-emerald-500/20 text-emerald-400" : "bg-blue-500/20 text-blue-400"
+                  }`}>
+                    {dt.status}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function WorkOrdersTab() {
+  const workOrders = [
+    { id: "WO-2026-015", title: "Fixture Inspection Line 1", type: "Preventive", priority: "High", assigned: "Maintenance Team", status: "Open", due: "17 Mar 2026" },
+    { id: "WO-2026-014", title: "Replace Welding Tip Line 3", type: "Corrective", priority: "Medium", assigned: "Technician A", status: "In Progress", due: "17 Mar 2026" },
+    { id: "WO-2026-013", title: "Lubrication Schedule Line 2", type: "Preventive", priority: "Low", assigned: "Operator", status: "Completed", due: "16 Mar 2026" },
+    { id: "WO-2026-012", title: "Calibration QC Equipment", type: "Preventive", priority: "High", assigned: "QC Team", status: "Open", due: "20 Mar 2026" },
+  ];
+
+  return (
+    <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="font-semibold text-slate-50">Work Orders</h3>
+        <button className="px-4 py-2 bg-teal-600 hover:bg-teal-500 rounded-lg text-sm font-medium text-white transition-colors">
+          Create WO
+        </button>
+      </div>
+      <div className="space-y-4">
+        {workOrders.map((wo) => (
+          <div key={wo.id} className="p-4 bg-slate-700/30 rounded-lg">
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-sm text-teal-400">{wo.id}</span>
+                <span className={`px-2 py-0.5 rounded text-xs ${
+                  wo.priority === "High" ? "bg-red-500/20 text-red-400" :
+                  wo.priority === "Medium" ? "bg-amber-500/20 text-amber-400" : "bg-slate-600 text-slate-300"
+                }`}>
+                  {wo.priority}
+                </span>
+              </div>
+              <span className={`px-2 py-0.5 rounded text-xs ${
+                wo.status === "Open" ? "bg-amber-500/20 text-amber-400" :
+                wo.status === "In Progress" ? "bg-blue-500/20 text-blue-400" : "bg-emerald-500/20 text-emerald-400"
+              }`}>
+                {wo.status}
+              </span>
+            </div>
+            <p className="font-medium text-slate-50 mb-2">{wo.title}</p>
+            <div className="flex justify-between text-sm text-slate-400">
+              <span>{wo.type} • {wo.assigned}</span>
+              <span>Due: {wo.due}</span>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

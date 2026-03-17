@@ -8,9 +8,27 @@ const navItems = [
   { href: "/produksi", label: "Produksi", icon: ProductionIcon },
   { href: "/kualitas", label: "Kualitas", icon: QualityIcon },
   { href: "/k3", label: "K3 (Keselamatan)", icon: SafetyIcon },
+  { href: "/audit", label: "Audit & Compliance", icon: AuditIcon },
+  { href: "/master", label: "Master Data", icon: MasterIcon },
   { href: "/laporan", label: "Laporan", icon: ReportIcon },
   { href: "/pengaturan", label: "Pengaturan", icon: SettingsIcon },
 ];
+
+function AuditIcon() {
+  return (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+    </svg>
+  );
+}
+
+function MasterIcon() {
+  return (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+    </svg>
+  );
+}
 
 function DashboardIcon() {
   return (
@@ -109,7 +127,7 @@ export function Sidebar() {
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span className="text-xs text-emerald-400 font-medium">AI Orchestrator</span>
           </div>
-          <p className="text-xs text-slate-400">4 Agents Active</p>
+          <p className="text-xs text-slate-400">5 Agents Active</p>
         </div>
       </div>
     </aside>
