@@ -1,20 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { Sidebar } from "./components/Sidebar";
+import { Header } from "./components/Header";
 
 export const metadata: Metadata = {
-  title: "Next.js Template",
-  description: "A minimal Next.js starter template",
+  title: "ManufactureOS - Agentic AI untuk Industri Manufaktur Indonesia",
+  description: "Platform AI untuk operasional IKM Otomotif Tier 2 Indonesia",
 };
 
 export default function RootLayout({
@@ -23,11 +14,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html lang="id">
+      <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="font-sans bg-slate-900 text-slate-50 min-h-screen">
+        <div className="flex min-h-screen">
+          <Sidebar />
+          <div className="flex-1 ml-[280px]">
+            <Header />
+            <main className="p-6 mt-16">{children}</main>
+          </div>
+        </div>
       </body>
     </html>
   );

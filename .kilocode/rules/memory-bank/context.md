@@ -1,87 +1,82 @@
-# Active Context: Next.js Starter Template
+# Active Context: ManufactureOS - Agentic AI Platform
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Project Status**: ✅ ManufactureOS Web Application Built
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+ManufactureOS is a complete Agentic AI platform for Indonesian IKM Otomotif (Tier 2 automotive suppliers). The application is fully functional with AI Orchestrator, production monitoring, quality control (Toyota SQAM), and K3 (safety) features.
 
 ## Recently Completed
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+- [x] ManufactureOS SPEC.md specification document
+- [x] Dashboard with AI Orchestrator visualization (4 agents)
+- [x] Production monitoring page with OEE, line status, shift management
+- [x] Quality control page with Toyota SQAM compliance (Grade A, <0.1% defect rate)
+- [x] K3 (Keselamatan Kerja) page with:
+  - Safety score tracking
+  - Incident logging
+  - Hazard reports
+  - PPE compliance checks
+  - Emergency drill scheduling
+  - Safety meeting calendar
+- [x] Reports page with AI-generated summaries
+- [x] Settings page with factory configuration
+- [x] Responsive dark theme UI with IBM Plex fonts
 
 ## Current Structure
 
 | File/Directory | Purpose | Status |
 |----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
+| `src/app/page.tsx` | Dashboard with AI Orchestrator | ✅ Complete |
+| `src/app/produksi/page.tsx` | Production monitoring | ✅ Complete |
+| `src/app/kualitas/page.tsx` | Quality control (SQAM) | ✅ Complete |
+| `src/app/k3/page.tsx` | K3 Safety features | ✅ Complete |
+| `src/app/laporan/page.tsx` | Reports & audit prep | ✅ Complete |
+| `src/app/pengaturan/page.tsx` | Settings & config | ✅ Complete |
+| `src/app/components/Sidebar.tsx` | Navigation sidebar | ✅ Complete |
+| `src/app/components/Header.tsx` | Top header | ✅ Complete |
+| `SPEC.md` | Full specification | ✅ Complete |
 
-## Current Focus
+## Key Features Implemented
 
-The template is ready. Next steps depend on user requirements:
+### AI Orchestrator
+- Production Agent - monitoring & delay prediction
+- Quality Agent - defect tracking & root cause analysis
+- K3 Agent - safety monitoring & compliance
+- Audit Agent - documentation & audit preparation
 
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
+### Production
+- Daily production targets vs actual
+- OEE (Overall Equipment Effectiveness)
+- 4 production lines status (Running/Idle/Maintenance)
+- Shift scheduling
 
-## Quick Start Guide
+### Quality (Toyota SQAM)
+- SQAM Grade display (A/B/C/D)
+- Defect rate tracking (< 0.1% target)
+- PPM (Parts Per Million)
+- Pareto analysis
+- Root cause tracking
 
-### To add a new page:
+### K3 (MVP Features)
+- Safety Score (0-100)
+- Incident logging (30 days)
+- Hazard reports
+- PPE compliance check
+- Emergency drill scheduling
+- Safety meeting calendar
 
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
+## Quick Start
+
+```bash
+bun run dev    # Development server
+bun run build  # Production build
+bun run lint   # Code quality
+bun typecheck  # Type checking
 ```
-
-### To add components:
-
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
-```
-
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
-| Initial | Template created with base setup |
+| 17 Mar 2026 | ManufactureOS web application built - Dashboard, Produksi, Kualitas, K3, Laporan, Pengaturan pages |
