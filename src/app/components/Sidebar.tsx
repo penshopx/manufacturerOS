@@ -34,6 +34,11 @@ const navItems = [
   { href: "/master", label: "Master Data", icon: MasterIcon },
   { href: "/laporan", label: "Laporan", icon: ReportIcon },
   { href: "/pengaturan", label: "Pengaturan", icon: SettingsIcon },
+  { href: "/pricing", label: "Pricing", icon: SettingsIcon },
+  { href: "/faq", label: "FAQ", icon: SettingsIcon },
+  { href: "/about", label: "About", icon: SettingsIcon },
+  { href: "/contact", label: "Contact", icon: SettingsIcon },
+  { href: "/api-docs", label: "API Docs", icon: SettingsIcon },
 ];
 
 function AIIcon() {
