@@ -196,71 +196,171 @@ function FlowConnector() {
 function AgentsTab() {
   const agents = [
     {
-      id: "prod-001",
-      name: "Production Agent",
-      description: "Monitors production lines, predicts delays, optimizes workflow",
+      id: "pp-001",
+      name: "Production Planning Agent",
+      description: "Merencanakan produksi, MRP, kapasitas, dan jadwal produksi",
       status: "active",
-      capabilities: ["OEE Monitoring", "Delay Prediction", "Bottleneck Detection", "Work Order Creation"],
-      tasks: 12,
+      color: "teal",
+      capabilities: ["Demand Review", "MPS", "MRP", "CRP", "Finite Scheduling", "Bottleneck Analysis"],
+      tasks: 15,
       successRate: 96,
-      lastAction: "Created WO-2026-016 for Line 2 maintenance"
+      lastAction: "Menyusun rencana produksi minggu ke-12"
+    },
+    {
+      id: "inv-001",
+      name: "Material & Inventory Agent",
+      description: "Mengelola stok material, lokasi, lot, dan reorder",
+      status: "active",
+      color: "amber",
+      capabilities: ["Stock Monitoring", "Lot Tracking", "Reorder Alert", "Location Management", "Traceability"],
+      tasks: 23,
+      successRate: 98,
+      lastAction: "Mendeteksi stok material di bawah safety stock"
+    },
+    {
+      id: "exec-001",
+      name: "Production Execution Agent",
+      description: "Monitoring real-time: output, downtime, OEE, cycle time",
+      status: "active",
+      color: "blue",
+      capabilities: ["Order Progress", "Shift Output", "Downtime Tracking", "OEE Monitoring", "Deviation Alert"],
+      tasks: 42,
+      successRate: 95,
+      lastAction: "Mendeteksi deviation pada Line 2 output"
     },
     {
       id: "qual-001",
-      name: "Quality Agent",
-      description: "Tracks defects, generates NCRs, analyzes root causes",
+      name: "Quality Management Agent",
+      description: "Kontrol kualitas, NCR, CAPA, defect tracking, SQAM compliance",
       status: "active",
-      capabilities: ["Defect Tracking", "NCR Auto-Generation", "SQAM Compliance", "Root Cause Analysis"],
-      tasks: 8,
+      color: "emerald",
+      capabilities: ["Incoming Inspection", "In-Process QC", "Final Inspection", "NCR Management", "CAPA", "SPC"],
+      tasks: 18,
       successRate: 98,
-      lastAction: "Auto-generated NCR-003 for surface scratch defect"
+      lastAction: "Menghasilkan NCR untuk defect surface scratch"
+    },
+    {
+      id: "maint-001",
+      name: "Maintenance & Reliability Agent",
+      description: "Preventive, predictive, corrective maintenance, MTBF/MTTR",
+      status: "active",
+      color: "orange",
+      capabilities: ["PM Scheduling", "Predictive Maintenance", "Breakdown Response", "Spare Part", "Reliability Analysis"],
+      tasks: 12,
+      successRate: 94,
+      lastAction: "Menjadwalkan PM untuk mesin CNC Press 1"
+    },
+    {
+      id: "sc-001",
+      name: "Supply Chain & Procurement Agent",
+      description: "Purchase order, supplier performance, inbound visibility",
+      status: "active",
+      color: "purple",
+      capabilities: ["PR Monitoring", "PO Tracking", "Supplier Performance", "Inbound Visibility", "Shortage Risk"],
+      tasks: 9,
+      successRate: 97,
+      lastAction: "Mendeteksi lead time supplier melebihi承诺"
+    },
+    {
+      id: "di-001",
+      name: "Data Intelligence Agent",
+      description: "Cross-domain integration, anomaly detection, AI orchestration",
+      status: "active",
+      color: "rose",
+      capabilities: ["Data Fusion", "Signal Detection", "Anomaly Detection", "Recommendation Engine", "Root Cause Hint"],
+      tasks: 31,
+      successRate: 92,
+      lastAction: "Mendeteksi anomali lintas fungsi: output turun + downtime naik"
+    },
+    {
+      id: "er-001",
+      name: "Executive Reporting Agent",
+      description: "KPI dashboard, variance analysis, management insight",
+      status: "active",
+      color: "cyan",
+      capabilities: ["KPI Dashboard", "Variance Analysis", "Trend Reporting", "Executive Summary", "Escalation Summary"],
+      tasks: 7,
+      successRate: 99,
+      lastAction: "Menyusun laporan harian untuk Plant Manager"
     },
     {
       id: "k3-001",
       name: "K3 Agent",
       description: "Safety monitoring, PPE compliance, incident tracking",
       status: "warning",
-      capabilities: ["Safety Score", "PPE Monitoring", "Hazard Reports", "Incident Tracking"],
+      color: "red",
+      capabilities: ["Safety Score", "PPE Monitoring", "Hazard Reports", "Incident Tracking", "Drill Scheduling"],
       tasks: 3,
       successRate: 92,
-      lastAction: "Alert: PPE compliance below 95% at Welding Area"
+      lastAction: "Alert: PPE compliance di bawah 95% di Welding Area"
     },
     {
       id: "audit-001",
-      name: "Audit Agent",
-      description: "Prepares documentation, tracks compliance, schedules audits",
+      name: "Audit & Compliance Agent",
+      description: "IATF 16949, ISO 9001, ISO 45001 checklist & evidence",
       status: "idle",
-      capabilities: ["Checklist Tracking", "Evidence Collection", "Audit Scheduling", "Gap Analysis"],
+      color: "slate",
+      capabilities: ["Checklist Tracking", "Evidence Collection", "Audit Scheduling", "Gap Analysis", "NC Tracking"],
       tasks: 0,
       successRate: 100,
-      lastAction: "Generated ISO 9001 readiness report"
+      lastAction: "Menyusun laporan kesiapan ISO 9001"
     },
     {
-      id: "maint-001",
-      name: "Maintenance Agent",
-      description: "Work orders, preventive maintenance, equipment health",
+      id: "wf-001",
+      name: "Workforce Agent",
+      description: "Operator allocation, attendance, skill, competency, productivity",
       status: "active",
-      capabilities: ["WO Management", "PM Scheduling", "Equipment Health", "MTBF Analysis"],
-      tasks: 5,
-      successRate: 94,
-      lastAction: "Scheduled PM for CNC Press 1"
+      color: "pink",
+      capabilities: ["Operator Allocation", "Attendance Monitoring", "Skill Mapping", "Competency", "Productivity", "Training"],
+      tasks: 6,
+      successRate: 95,
+      lastAction: "Mendeteksi skill gap pada operator Line 3"
     },
   ];
 
+  const getColorClasses = (color: string, status: string) => {
+    const colorMap: Record<string, { bg: string; text: string }> = {
+      teal: { bg: "bg-teal-500/20", text: "text-teal-400" },
+      amber: { bg: "bg-amber-500/20", text: "text-amber-400" },
+      blue: { bg: "bg-blue-500/20", text: "text-blue-400" },
+      emerald: { bg: "bg-emerald-500/20", text: "text-emerald-400" },
+      orange: { bg: "bg-orange-500/20", text: "text-orange-400" },
+      purple: { bg: "bg-purple-500/20", text: "text-purple-400" },
+      rose: { bg: "bg-rose-500/20", text: "text-rose-400" },
+      cyan: { bg: "bg-cyan-500/20", text: "text-cyan-400" },
+      red: { bg: "bg-red-500/20", text: "text-red-400" },
+      slate: { bg: "bg-slate-500/20", text: "text-slate-400" },
+      pink: { bg: "bg-pink-500/20", text: "text-pink-400" },
+    };
+    if (status === "idle") return { bg: "bg-slate-700", text: "text-slate-400" };
+    return colorMap[color] || colorMap.slate;
+  };
+
   return (
     <div className="space-y-4">
-      {agents.map((agent) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <div className="bg-gradient-to-br from-teal-900/30 to-cyan-900/30 rounded-xl p-4 border border-teal-500/20">
+          <p className="text-3xl font-bold text-teal-400">11</p>
+          <p className="text-sm text-slate-400">Total Agents</p>
+        </div>
+        <div className="bg-gradient-to-br from-emerald-900/30 to-teal-900/30 rounded-xl p-4 border border-emerald-500/20">
+          <p className="text-3xl font-bold text-emerald-400">8</p>
+          <p className="text-sm text-slate-400">Active</p>
+        </div>
+        <div className="bg-gradient-to-br from-amber-900/30 to-orange-900/30 rounded-xl p-4 border border-amber-500/20">
+          <p className="text-3xl font-bold text-amber-400">1</p>
+          <p className="text-sm text-slate-400">Warning</p>
+        </div>
+      </div>
+
+      {agents.map((agent) => {
+        const colors = getColorClasses(agent.color, agent.status);
+        return (
         <div key={agent.id} className="bg-slate-800 rounded-xl p-6 border border-slate-700">
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-center gap-4">
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                agent.status === "active" ? "bg-emerald-500/20" :
-                agent.status === "warning" ? "bg-amber-500/20" : "bg-slate-700"
-              }`}>
-                <svg className={`w-6 h-6 ${
-                  agent.status === "active" ? "text-emerald-400" :
-                  agent.status === "warning" ? "text-amber-400" : "text-slate-400"
-                }`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${colors.bg}`}>
+                <svg className={`w-6 h-6 ${colors.text}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
                 </svg>
               </div>
@@ -304,7 +404,8 @@ function AgentsTab() {
             </div>
           </div>
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
