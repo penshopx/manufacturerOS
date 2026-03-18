@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: DashboardIcon },
+  { href: "/fitur", label: "Fitur & Value", icon: AIIcon },
   { href: "/ai-architecture", label: "AI Architecture", icon: AIIcon },
   { href: "/ai-demo", label: "AI Demo", icon: DemoIcon },
   { href: "/agent-prompts", label: "Agent Prompts", icon: PromptIcon },
