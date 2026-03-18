@@ -30,7 +30,7 @@ ManufactureOS is now a comprehensive Agentic AI platform for Indonesian IKM Otom
 - [x] **NEW**: Supply Chain Agent (/supply-chain-agent) - Full system prompt, persona, knowledge base, 7 sub-agents
 - [x] **NEW**: Production Execution Agent (/production-execution-agent) - Full system prompt, persona, knowledge base, 8 sub-agents
 - [x] **NEW**: Data Intelligence Agent (/data-intelligence-agent) - Full system prompt, persona, knowledge base, 7 sub-agents
-- [x] **NEW**: Executive Reporting Agent (/executive-reporting-agent) - Full system prompt, persona, knowledge base, 7 sub-agents
+- [x] **NEW**: Executive Reporting Agent (/executive-reporting-agent) - Enhanced with 7 sub-agents (Orchestrator, Production/Quality/Delivery/Downtime/Safety KPI Specialists, Executive Summary Analyst), dashboard template, automotive manufacturing context
 - [x] **NEW**: Workforce Agent (/workforce-agent) - Full system prompt, persona, knowledge base, 9 sub-agents
 - [x] **NEW**: HSE/K3 Agent (/hse-agent) - Full system prompt, persona, knowledge base, 8 sub-agents
 - [x] **NEW**: Material & Inventory Agent (/inventory-agent) - Full system prompt, persona, knowledge base, 8 sub-agents
