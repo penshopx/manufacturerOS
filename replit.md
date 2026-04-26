@@ -16,6 +16,18 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+- **ManufactureOS** (`artifacts/manufacture-os/`) — Main web app (React + Vite), served at `/`
+  - Agentic AI platform for Indonesian manufacturing (IKM Otomotif Tier 2)
+  - Dark slate theme with teal/emerald accents
+  - IBM Plex Sans/Mono fonts
+  - 40+ pages covering: dashboard, AI agents, production, quality, maintenance, HSE, purchasing, etc.
+  - No backend API (all static demo data)
+  - Routing via wouter
+
+- **API Server** (`artifacts/api-server/`) — Express backend, served at `/api`
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
